@@ -1,0 +1,101 @@
+:root{
+    --bg:#0f3b2e;
+    --panel:#153f33;
+    --accent:#ff8a3d;
+    --cream:#f7efe6;
+    --muted:#a7c6b7;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family:Inter, Arial, sans-serif;
+    background:linear-gradient(180deg,var(--bg),#0b2b22 80%);
+    color:var(--cream);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* NAV */
+.navbar{
+    background:linear-gradient(90deg, rgba(9,33,28,0.85), rgba(18,53,43,0.85));
+    border-bottom:1px solid rgba(255,255,255,0.03);
+    position:sticky;
+    top:0;
+    z-index:50;
+    padding:0.6rem 0;
+}
+.logo{letter-spacing:1px}
+
+/* MENU ITEM + SUBMENU */
+.menu-item{position:relative; display:inline-block}
+.menu-item > a{color:var(--cream); text-decoration:none; padding:6px 8px; display:inline-block}
+.submenu{
+    position:absolute;
+    top:100%;
+    left:0;
+    background:var(--panel);
+    list-style:none;
+    margin:6px 0 0 0;
+    padding:8px 0;
+    min-width:160px;
+    border-radius:8px;
+    display:none;
+    box-shadow:0 6px 18px rgba(0,0,0,0.45);
+}
+.submenu li{padding:6px 14px}
+.submenu li a{color:var(--cream); text-decoration:none}
+.menu-item:hover .submenu{display:block}
+
+/* SEARCH */
+.search-box{display:flex; align-items:center; background:rgba(255,255,255,0.06); padding:4px; border-radius:8px}
+.search-box input{background:transparent; border:none; color:var(--cream); padding:6px; outline:none}
+.search-box button{background:transparent; border:none; color:var(--cream); font-size:16px}
+
+/* MAIN CONTENT */
+.container{max-width:1100px}
+.display-5{font-weight:600}
+.lead{color:var(--muted)}
+.text-cream{color:var(--cream)}
+.text-light{color:#e9efe9}
+
+/* IMAGE CARD */
+.img-wrapper{position:relative; width:100%; max-width:900px; height:0; padding-bottom:56%; overflow:hidden; border-radius:12px; background:linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.2)); margin-bottom:1rem}
+.img-wrapper img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .25s ease}
+.img-text{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:var(--cream); font-size:22px; font-weight:600; text-align:center; padding:8px 16px; background:rgba(0,0,0,0.35); border-radius:8px}
+.img-wrapper:hover img{opacity:1}
+.img-wrapper:hover .img-text{opacity:0}
+
+/* REVIEWS */
+.bg-cream{background:var(--cream); color:#0b2b22}
+.reviews{grid-template-columns:repeat(1,1fr)}
+@media(min-width:760px){
+    .reviews{display:grid; grid-template-columns:repeat(3,1fr)}
+}
+
+/* MODAL */
+.modal-bg{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(2,8,6,0.6); z-index:999}
+.modal-bg.active{display:flex}
+.modal-window{width:320px; background:var(--cream); color:#0b2b22; padding:18px; border-radius:12px; position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.45); transform:translateY(-6px); transition:transform .18s ease, opacity .18s ease}
+.modal-window input{width:100%; padding:10px; margin:8px 0; border:1px solid rgba(11,43,34,0.12); border-radius:8px}
+.login-btn{width:100%; padding:10px; border-radius:8px; background:var(--accent); color:#0b1b12; border:none; cursor:pointer}
+.close-btn{position:absolute; right:10px; top:8px; background:transparent; border:none; font-size:18px; cursor:pointer}
+
+/* TO TOP BUTTON */
+#to-top{position:fixed; left:20px; bottom:20px; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--accent); color:#0b1b12; border:none; font-size:22px; z-index:999; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,0.35); transition:transform .25s ease, opacity .25s ease}
+#to-top:hover{transform:scale(1.08)}
+
+/* TYPOGRAPHY & LAYOUT */
+h3{text-transform:uppercase; letter-spacing:0.6px}
+ul{padding-left:1rem}
+p{line-height:1.6}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+    .container{padding:0 12px}
+    .submenu{right:0; left:auto}
+    .logo{font-size:18px}
+    #sign-in-btn{padding:6px 10px}
+    .reviews{grid-template-columns:1fr}
+}
